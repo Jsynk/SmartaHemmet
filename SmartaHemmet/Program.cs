@@ -4,7 +4,7 @@
     {
         static void Main()
         {
-            List<object> devices = new List<object>();
+            List<Object> devices = new List<Object>();
             devices.Add(new CoffeeMachine("Moccamaster", 6));
             devices.Add(new Washer("LG", 8));
             devices.Add(new Refrigerator("Samsung", 4));
@@ -16,75 +16,19 @@
             Console.WriteLine();
             ReportAllEnergy(devices);
         }
-        static void RunMorningRoutine(List<object> devices)
+        static void RunMorningRoutine(List<Object> devices)
         {
-            foreach (object device in devices)
+            foreach (CoffeeMachine device in devices)
             {
-                // TODO: Kontrollera typen med is.
-                // Casta till rätt typ och anropa start- och stoppmetoden.
-                if (device is Washer)
-                {
-                    Washer washer = (Washer)device;
-                    washer.StartWash();
-                    washer.StopWash();
-                }
-                else if (device is Refrigerator)
-                {
-                    Refrigerator refrigerator = (Refrigerator)device;
-                    refrigerator.StartCooling();
-                    refrigerator.StopCooling();
-                }
-                else if (device is Oven)
-                {
-                    Oven oven = (Oven)device;
-                    oven.StartHeating();
-                    oven.StopHeating();
-                }
-                else if (device is RobotVacuum)
-                {
-                    RobotVacuum robotVacuum = (RobotVacuum)device;
-                    robotVacuum.StartCleaning();
-                    robotVacuum.StopCleaning();
-                }
-                else if (device is CoffeeMachine)
-                {
-                    CoffeeMachine coffeeMachine = (CoffeeMachine)device;
-                    coffeeMachine.TurnOn();
-                    coffeeMachine.TurnOff();
-                }
+                device.TurnOn();
+                device.TurnOff();
             }
         }
-        static void ReportAllEnergy(List<object> devices)
+        static void ReportAllEnergy(List<Object> devices)
         {
-            foreach (object device in devices)
+            foreach (CoffeeMachine device in devices)
             {
-                // TODO: Kontrollera typen och casta.
-                // Anropa rätt metod för att skriva ut energiförbrukningen.
-                if (device is Washer)
-                {
-                    Washer washer = (Washer)device;
-                    washer.PrintWashEnergy();
-                }
-                else if (device is Refrigerator)
-                {
-                    Refrigerator refrigerator = (Refrigerator)device;
-                    refrigerator.PrintCoolingEnergy();
-                }
-                else if (device is Oven)
-                {
-                    Oven oven = (Oven)device;
-                    oven.PrintHeatingEnergy();
-                }
-                else if (device is RobotVacuum)
-                {
-                    RobotVacuum robotVacuum = (RobotVacuum)device;
-                    robotVacuum.PrintCleaningEnergy();
-                }
-                else if (device is CoffeeMachine)
-                {
-                    CoffeeMachine coffeeMachine = (CoffeeMachine)device;
-                    coffeeMachine.TurnOn();
-                }
+                device.PrintEnergy();
             }
         }
 

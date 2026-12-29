@@ -15,13 +15,13 @@ namespace SmartaHemmet
             this.MaxTemperature = MaxTemperature;
         }
 
-        public void StartHeating() {
+        public void TurnOn() {
             Console.WriteLine($"{Brand} oven starts heating.");
         }
-        public void StopHeating() {
+        public void TurnOff() {
             Console.WriteLine($"{Brand} oven stops heating.");
         }
-        public void PrintHeatingEnergy() {
+        public void PrintEnergy() {
             Console.WriteLine($"{Brand} oven uses 2.5 kWh per day.");
         }
     }

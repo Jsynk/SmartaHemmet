@@ -15,13 +15,13 @@ namespace SmartaHemmet
             this.BatteryLevel = BatteryLevel;
         }
 
-        public void StartCleaning() {
+        public void TurnOn() {
             Console.WriteLine($"{Brand} robot vacuum starts cleaning.");
         }
-        public void StopCleaning() {
+        public void TurnOff() {
             Console.WriteLine($"{Brand} robot vacuum stops cleaning.");
         }
-        public void PrintCleaningEnergy() {
+        public void PrintEnergy() {
             Console.WriteLine($"{Brand} robot vacuum uses 0.4 kWh per day.");
         }
     }

@@ -15,13 +15,13 @@ namespace SmartaHemmet
             this.Temperature = Temperature;
         }
 
-        public void StartCooling() {
+        public void TurnOn() {
             Console.WriteLine($"{Brand} refrigerator starts cooling.");
         }
-        public void StopCooling() {
+        public void TurnOff() {
             Console.WriteLine($"{Brand} refrigerator stops cooling.");
         }
-        public void PrintCoolingEnergy() {
+        public void PrintEnergy() {
             Console.WriteLine($"{Brand} refrigerator uses 3.6 kWh per day.");
         }
     }
