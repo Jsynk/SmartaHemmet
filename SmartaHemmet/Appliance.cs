@@ -16,7 +16,7 @@ namespace SmartaHemmet
         }
         public virtual string GetInfo()
         {
-            return "?";
+            return $"{Brand} is in {Room}";
         }
         public virtual void TurnOn()
         {
@@ -29,6 +29,10 @@ namespace SmartaHemmet
         public virtual double GetDailyEnergyUsage()
         {
             return 0;
+        }
+        public virtual void PrintEnergy()
+        {
+            Console.WriteLine($"{Brand} uses {GetDailyEnergyUsage()} kWh per day.");
         }
     }
 }

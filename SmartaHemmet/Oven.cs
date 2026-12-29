@@ -4,25 +4,35 @@ using System.Text;
 
 namespace SmartaHemmet
 {
-    public class Oven
+    public class Oven: Appliance
     {
-        public string Brand { get; set; }
         public float MaxTemperature { get; set; }
 
-        public Oven(string Brand, float MaxTemperature)
+        public Oven(string brand, string room, float maxTemperature) : base(brand, room)
         {
-            this.Brand = Brand;
-            this.MaxTemperature = MaxTemperature;
+            this.MaxTemperature = maxTemperature;
         }
-
-        public void TurnOn() {
+        public override string GetInfo()
+        {
+            return $"{base.GetInfo()}, max temperature: {MaxTemperature}°";
+        }
+        public override void TurnOn()
+        {
+            base.TurnOn();
             Console.WriteLine($"{Brand} oven starts heating.");
         }
-        public void TurnOff() {
+        public override void TurnOff()
+        {
+            base.TurnOff();
             Console.WriteLine($"{Brand} oven stops heating.");
         }
-        public void PrintEnergy() {
-            Console.WriteLine($"{Brand} oven uses 2.5 kWh per day.");
+        public override double GetDailyEnergyUsage()
+        {
+            return 2.5;
+        }
+        public override void PrintEnergy()
+        {
+            Console.WriteLine($"{Brand} oven uses {GetDailyEnergyUsage()} kWh per day.");
         }
     }
 }

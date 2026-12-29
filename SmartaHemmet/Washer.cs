@@ -4,25 +4,32 @@ using System.Text;
 
 namespace SmartaHemmet
 {
-    public class Washer
+    public class Washer : Appliance
     {
-        public string Brand { get; set; }
         public float CapacityKg { get; set; }
 
-        public Washer(string Brand, float CapacityKg)
+        public Washer(string brand, string room, float capacityKg): base(brand, room)
         {
-            this.Brand = Brand;
-            this.CapacityKg = CapacityKg;
+            this.CapacityKg = capacityKg;
         }
-
-        public void StartWash() {
+        public override string GetInfo()
+        {
+            return $"{base.GetInfo()}, capacity: {CapacityKg}kg";
+        }
+        public override void TurnOn() {
+            base.TurnOn();
             Console.WriteLine($"{Brand} washer starts washing.");
         }
-        public void StopWash() {
+        public override void TurnOff() {
+            base.TurnOff();
             Console.WriteLine($"{Brand} washer stops washing.");
         }
-        public void PrintWashEnergy() {
-            Console.WriteLine($"{Brand} washer uses 1.2 kWh per day.");
+        public override double GetDailyEnergyUsage()
+        {
+            return 1.2;
+        }
+        public override void PrintEnergy() {
+            Console.WriteLine($"{Brand} washer uses {GetDailyEnergyUsage()} kWh per day.");
         }
     }
 }

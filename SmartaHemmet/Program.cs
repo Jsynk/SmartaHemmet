@@ -4,30 +4,30 @@
     {
         static void Main()
         {
-            List<Object> devices = new List<Object>();
-            devices.Add(new CoffeeMachine("Moccamaster", 6));
-            devices.Add(new Washer("LG", 8));
-            devices.Add(new Refrigerator("Samsung", 4));
-            devices.Add(new Oven("Electrolux", 250));
-            devices.Add(new RobotVacuum("Xiaomi", 80));
+            List<Appliance> devices = new List<Appliance>();
+            devices.Add(new CoffeeMachine("Moccamaster", "kitchen",6));
+            devices.Add(new Washer("LG", "laundry room", 8));
+            devices.Add(new Refrigerator("Samsung", "kitchen", 4));
+            devices.Add(new Oven("Electrolux", "hallway", 250));
+            devices.Add(new RobotVacuum("Xiaomi", "living room", 80));
 
-            // TODO: Skapa en av varje apparat och lägg dem i devices.
             RunMorningRoutine(devices);
             Console.WriteLine();
             ReportAllEnergy(devices);
         }
-        static void RunMorningRoutine(List<Object> devices)
+        static void RunMorningRoutine(List<Appliance> devices)
         {
-            foreach (CoffeeMachine device in devices)
+            foreach (Appliance device in devices)
             {
                 device.TurnOn();
                 device.TurnOff();
             }
         }
-        static void ReportAllEnergy(List<Object> devices)
+        static void ReportAllEnergy(List<Appliance> devices)
         {
-            foreach (CoffeeMachine device in devices)
+            foreach (Appliance device in devices)
             {
+                Console.WriteLine(device.GetInfo());
                 device.PrintEnergy();
             }
         }

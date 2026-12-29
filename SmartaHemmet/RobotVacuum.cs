@@ -4,25 +4,34 @@ using System.Text;
 
 namespace SmartaHemmet
 {
-    public class RobotVacuum
+    public class RobotVacuum: Appliance
     {
-        public string Brand { get; set; }
         public float BatteryLevel { get; set; }
 
-        public RobotVacuum(string Brand, float BatteryLevel)
+        public RobotVacuum(string brand, string room, float batteryLevel) : base(brand, room)
         {
-            this.Brand = Brand;
-            this.BatteryLevel = BatteryLevel;
+            this.BatteryLevel = batteryLevel;
         }
-
-        public void TurnOn() {
+        public override string GetInfo()
+        {
+            return $"{base.GetInfo()}, battery level: {BatteryLevel}%";
+        }
+        public override void TurnOn()
+        {
+            base.TurnOn();
             Console.WriteLine($"{Brand} robot vacuum starts cleaning.");
         }
-        public void TurnOff() {
+        public override void TurnOff()
+        {
+            base.TurnOff();
             Console.WriteLine($"{Brand} robot vacuum stops cleaning.");
         }
-        public void PrintEnergy() {
-            Console.WriteLine($"{Brand} robot vacuum uses 0.4 kWh per day.");
+        public override double GetDailyEnergyUsage()
+        {
+            return 0.4;
+        }
+        public override void PrintEnergy() {
+            Console.WriteLine($"{Brand} robot vacuum uses {GetDailyEnergyUsage()} kWh per day.");
         }
     }
 }

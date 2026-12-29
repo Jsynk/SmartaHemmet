@@ -4,25 +4,36 @@ using System.Text;
 
 namespace SmartaHemmet
 {
-    public class Refrigerator
+    public class Refrigerator : Appliance
     {
-        public string Brand { get; set; }
         public float Temperature { get; set; }
 
-        public Refrigerator(string Brand, float Temperature)
+        public Refrigerator(string brand, string room, float temperature) : base(brand, room)
         {
-            this.Brand = Brand;
-            this.Temperature = Temperature;
+            this.Temperature = temperature;
         }
 
-        public void TurnOn() {
+        public override string GetInfo()
+        {
+            return $"{base.GetInfo()}, temperature: {Temperature}°";
+        }
+
+        public override void TurnOn()
+        {
+            base.TurnOn();
             Console.WriteLine($"{Brand} refrigerator starts cooling.");
         }
-        public void TurnOff() {
+        public override void TurnOff()
+        {
+            base.TurnOff();
             Console.WriteLine($"{Brand} refrigerator stops cooling.");
         }
-        public void PrintEnergy() {
-            Console.WriteLine($"{Brand} refrigerator uses 3.6 kWh per day.");
+        public override double GetDailyEnergyUsage()
+        {
+            return 3.6;
+        }
+        public override void PrintEnergy() {
+            Console.WriteLine($"{Brand} refrigerator uses {GetDailyEnergyUsage()} kWh per day.");
         }
     }
 }

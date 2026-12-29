@@ -4,26 +4,34 @@ using System.Text;
 
 namespace SmartaHemmet
 {
-    public class CoffeeMachine
+    public class CoffeeMachine: Appliance
     {
-        public string Brand { get; set; }
         public float CupsPerBrew { get; set; }
-        public CoffeeMachine(string Brand, float MaxTemperature)
+        public CoffeeMachine(string brand, string room, float cupsPerBrew) : base(brand, room)
         {
-            this.Brand = Brand;
-            this.CupsPerBrew = MaxTemperature;
+            this.CupsPerBrew = cupsPerBrew;
         }
-        public void TurnOn()
+        public override string GetInfo()
         {
+            return $"{base.GetInfo()}, cups per brew: {CupsPerBrew}";
+        }
+        public override void TurnOn()
+        {
+            base.TurnOn();
             Console.WriteLine($"{Brand} coffeemachine started.");
         }
-        public void TurnOff()
+        public override void TurnOff()
         {
+            base.TurnOff();
             Console.WriteLine($"{Brand} coffeemachine stopped.");
         }
-        public void PrintEnergy()
+        public override double GetDailyEnergyUsage()
         {
-            Console.WriteLine($"{Brand} coffeemachine uses 0.3 kWh per day.");
+            return 0.3;
+        }
+        public override void PrintEnergy()
+        {
+            Console.WriteLine($"{Brand} coffeemachine uses {GetDailyEnergyUsage()} kWh per day.");
         }
     }
 }
